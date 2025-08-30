@@ -1,15 +1,35 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.HashSet;
+import java.util.Set;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Set<ProductoDTO> producto_para_publico=new HashSet<>();
+        Producto p1 = new Producto("001","monitor",2500.00,"ASUS");
+        Producto p2 = new Producto("002","teclado",5400.00,"redragon");
+        Producto p3 = new Producto("003","mause",7800.00,"lenovo");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        ProductoDTO p1dto = new ProductoDTO(p1);
+        ProductoDTO p2dto = new ProductoDTO(p2);
+        ProductoDTO p3dto = new ProductoDTO(p3);
+
+        producto_para_publico.add(p1dto);
+        producto_para_publico.add(p2dto);
+        producto_para_publico.add(p3dto);
+
+        System.out.println("-------------------------------------------------------------");
+        System.out.println("                          Productos                          ");
+        System.out.println("-------------------------------------------------------------");
+
+        for (ProductoDTO p :producto_para_publico){
+            System.out.println(p);
         }
+        
+        System.out.println("----------------------------------------------------------------------------------");
+        System.out.println("               Productos.info.sencible.acceso restringido                         ");
+        System.out.println("----------------------------------------------------------------------------------");
+
+        System.out.println(p1);
+        System.out.println(p2);
+        System.out.println(p3);
     }
 }
